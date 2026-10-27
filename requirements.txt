@@ -1,0 +1,15 @@
+# Install a CUDA-enabled torch/torchvision build compatible with your GPU first.
+torch>=2.6
+torchvision>=0.21
+compressai==1.2.8
+timm>=1.0
+omegaconf>=2.3
+einops>=0.7
+numpy
+pillow
+safetensors
+webdataset>=1.0
+lpips>=0.1.4
+DISTS-pytorch
+torch-fidelity
+ninja

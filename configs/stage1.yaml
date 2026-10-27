@@ -1,0 +1,57 @@
+# Paper architecture and Stage-1 objective. Optimization schedule inherited from local MRT.
+model:
+  encoder_size: large
+  decoder_size: large
+  window_size: 256
+  patch_size: 16
+  latent_tokens_count: 32
+  latent_dim: 12
+  legacy_rwkv: false # Paper Eq. 1; legacy raw checkpoints are loaded in compatibility mode.
+  legacy_layout: true # Required by the original pretrained TiTok-L32 layout.
+  rcm_channels: 320
+  hyper_dim: 14
+  channel_slices: 4
+  rcm_depth: 6
+training:
+  stage: 1
+  output_dir: runs/stage1
+  max_steps: 500000
+  batch_size: 4
+  accumulation_steps: 1
+  precision: bf16
+  gradient_checkpointing: true
+  max_grad_norm: 1.0
+  seed: 42
+  ema_decay: 0.999
+  save_every: 20000
+  log_every: 50
+  init_titok: null
+  init_stage1: null
+  teacher_weights: maskgit-vqgan-imagenet-f16-256.bin
+  resume: null
+optimizer:
+  learning_rate: 0.0001
+  discriminator_learning_rate: 0.0001
+  betas: [0.9, 0.99]
+  weight_decay: 0.00005
+  warmup_steps: 10000
+  end_learning_rate: 0.00001
+loss:
+  rate_weight: 1.0
+  entropy_weight: 0.25
+  commitment_weight: 0.00625
+  perceptual_weight: 1.0
+  adversarial_weight: 5.0
+  discriminator_start: 20000
+  # Paper Eq. 8 has no LFQ regularizer. Set nonzero to reproduce the older local recipe.
+  stage2_lfq_weight: 0.0
+data:
+  # Set either an image directory or a WebDataset shard pattern.
+  train_images: null
+  train_shards: null
+  crop_size: 512 # Fixed-size fallback when train_sizes=null.
+  train_sizes: [512, 768, 1024]
+  rectangular_batches: true # PiD: independently sample H and W per batch.
+  random_vertical_flip: true
+  num_workers: 4
+  random_flip: true

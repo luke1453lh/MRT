@@ -1,0 +1,11 @@
+base: stage1.yaml
+training:
+  stage: 2
+  output_dir: runs/stage2-lambda5
+  init_stage1: runs/stage1/final.pt
+optimizer:
+  betas: [0.9, 0.999]
+  weight_decay: 0.00000001
+  warmup_steps: 5000
+loss:
+  rate_weight: 5.0 # Paper operating points: 2.5, 5, 10, 20.
